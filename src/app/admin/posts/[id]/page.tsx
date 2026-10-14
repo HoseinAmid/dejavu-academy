@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, use } from "react";
+import { useState, useEffect, use, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -15,7 +15,7 @@ import {
   Loader2,
 } from "lucide-react";
 
-export default function EditPostPage({
+function EditPostForm({
   params,
 }: {
   params: Promise<{ id: string }>;
@@ -284,5 +284,24 @@ export default function EditPostPage({
         </div>
       </form>
     </div>
+  );
+}
+
+export default function EditPostPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex h-96 items-center justify-center gap-2 text-slate-400" dir="rtl">
+          <Loader2 className="h-6 w-6 animate-spin text-brand-blue" />
+          <span className="text-sm font-bold">در حال بارگذاری ویرایشگر...</span>
+        </div>
+      }
+    >
+      <EditPostForm params={params} />
+    </Suspense>
   );
 }

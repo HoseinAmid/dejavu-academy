@@ -9,9 +9,12 @@ const vazirmatn = Vazirmatn({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "آکادمی زبان دژاوو | DejaVu Language Academy",
+export const metadata = {
+  title: "آکادمی زبان دژاوو",
   description: "آموزش تخصصی زبان انگلیسی",
+  icons: {
+    icon: "/icon.png", 
+  },
 };
 
 export default function RootLayout({
